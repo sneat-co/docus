@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentus app</title>
+    <meta name="description" content="Documentus — the relationship-first document graph. The app is on the way." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0b2a3f;
+        --muted: #52708a;
+        --primary: #0284c7;
+        --primary-strong: #0369a1;
+        --border: #d9e8f2;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(135deg, #e6f4fd 0%, #cfe8fb 100%);
+        display: grid;
+        place-items: center;
+        min-height: 100dvh;
+        padding: 1.5rem;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        width: 100%;
+        max-width: 460px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: 0 18px 42px rgba(3, 105, 161, 0.16);
+        padding: 2.4rem 2rem;
+        text-align: center;
+      }
+      .mark {
+        width: 60px; height: 60px;
+        border-radius: 16px;
+        display: inline-grid; place-items: center;
+        margin-bottom: 1rem;
+      }
+      .mark img { width: 60px; height: 60px; }
+      h1 { font-size: 1.5rem; margin: 0 0 .5rem; letter-spacing: -.02em; }
+      p { color: var(--muted); margin: 0 0 1rem; line-height: 1.6; }
+      .pill {
+        display: inline-block;
+        font-size: .72rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .08em;
+        color: var(--primary-strong);
+        background: #e0f2fe;
+        border-radius: 999px;
+        padding: .28rem .7rem;
+        margin-bottom: 1.1rem;
+      }
+      a.btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        gap: .4rem;
+        padding: .8rem 1.5rem;
+        border-radius: 999px;
+        font-weight: 700; text-decoration: none;
+        background: var(--primary); color: #fff;
+        transition: background .2s ease, transform .12s ease;
+      }
+      a.btn:hover { background: var(--primary-strong); transform: translateY(-2px); }
+      .home { display: block; margin-top: 1.1rem; color: var(--muted); font-size: .85rem; text-decoration: none; }
+      .home:hover { color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="mark"><img src="/favicon.svg" alt="Documentus" /></span>
+      <span class="pill">Coming soon</span>
+      <h1>The Documentus app is on its way</h1>
+      <p>
+        Documentus turns your important documents into a connected, trusted graph —
+        linked to the people, assets and events they describe, with reminders before
+        anything expires. The signed-in app is being wired up now.
+      </p>
+      <a class="btn" href="https://docus-app.web.app">Open the current app →</a>
+      <a class="home" href="/">← Back to documentus.app</a>
+    </main>
+  </body>
+</html>

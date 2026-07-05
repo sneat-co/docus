@@ -1,0 +1,38 @@
+/*
+ * Documentus landing design tokens.
+ *
+ * Documentus = the relationship-first document graph (product brand for the
+ * `docus` extension). Palette: a clear "document blue" (sky/azure) to read as
+ * trust + clarity, kept visually distinct from sibling Sneat products
+ * (Assetus/School Portal = indigo, ReQuoter = teal). Everything else maps onto
+ * these tokens via global.css — this file is the single place to re-theme.
+ */
+:root {
+  /* Brand */
+  --brand-primary: #0284c7;        /* primary — CTAs, accents (sky-600) */
+  --brand-primary-strong: #0369a1; /* hover / shade (sky-700) */
+  --brand-accent: #7dd3fc;         /* light accent (sky-300) */
+  --brand-ink: #0b2a3f;            /* primary text + footer */
+  --brand-muted: #52708a;          /* muted text */
+
+  /* Chrome */
+  --brand-bg: #f6fafe;            /* page background */
+  --brand-surface: #ffffff;       /* cards */
+  --brand-soft: #eef6fc;          /* alt section */
+  --brand-hero-1: #e6f4fd;        /* hero gradient top */
+  --brand-hero-2: #cfe8fb;        /* hero gradient bottom */
+  --brand-border: #d9e8f2;
+  --brand-danger: #d64545;
+
+  /* Status pills */
+  --brand-live-bg: #dcf0fb;
+  --brand-live-ink: #075985;
+  --brand-soon-bg: #eef2f6;
+  --brand-soon-ink: #52708a;
+
+  /* Type & shape */
+  --brand-font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --brand-radius: 16px;
+  --brand-radius-pill: 999px;
+  --brand-shadow: 0 10px 26px rgba(3, 105, 161, 0.12);
+}
