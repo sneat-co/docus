@@ -1,0 +1,366 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+
+const steps = [
+  {
+    icon: "📄",
+    title: "Capture a document, typed",
+    text: "Add a passport, driving licence, insurance policy, warranty or certificate. Each type has its own fields — number, issuer, country, effective and expiry dates.",
+  },
+  {
+    icon: "🔗",
+    title: "It connects to your world",
+    text: "A document isn't a loose file — it links to the people it identifies, the asset it covers and the event it belongs to. Ask from either side: “what covers this car?” or “which documents describe me?”.",
+  },
+  {
+    icon: "⏰",
+    title: "Never miss an expiry",
+    text: "Documents carry real dates, so Documentus can remind you before a passport, policy or licence lapses — the renewal comes to you.",
+  },
+  {
+    icon: "🤝",
+    title: "Collect and share, on purpose",
+    text: "Group documents into checklists for a real goal, and fulfil someone's request with a consented, revocable view — no copy handed away.",
+  },
+];
+
+const why = [
+  { icon: "🕸️", title: "Connected, not filed away" },
+  { icon: "🔒", title: "You own your data (privacy-first)" },
+  { icon: "🔁", title: "Share once, reuse with one tap" },
+  { icon: "🧩", title: "Built on the Sneat platform" },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>
+        Your documents, <span class="accent">connected</span> — not just stored.
+      </h1>
+      <p class="lede">
+        Documentus keeps every important document — passports, licences, deeds,
+        policies, warranties, certificates — as a trusted record wired to the
+        people, assets and events it describes. A queryable, reminder-emitting
+        node in your graph, not a lost file in a folder.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/login">Get started</a>
+        <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+      </div>
+
+      <p class="microcopy">
+        🔗 Relationship-first · ⏰ Expiry reminders · 🔒 Privacy-first · 🚫 Not a
+        cloud drive
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>A document is a node in your graph</h2>
+      </div>
+      <div class="grid grid-4">
+        {steps.map((s) => (
+          <div class="step">
+            <span class="step-icon" aria-hidden="true">{s.icon}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What it is / capabilities -->
+  <section id="capabilities" class="section soft">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">What you get</p>
+        <h2>Relationship-first documents, done right</h2>
+        <p class="section-sub">
+          Documentus is deliberately <strong>not</strong> a cloud drive or a
+          folder tree. It organises documents by the relationships and objectives
+          they belong to — so they stay findable, reusable and current.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <ServiceCard
+          icon="🪪"
+          title="Typed documents"
+          examples="Passports, ID cards, driving licences, insurance, warranties, birth & marriage certificates — each captured with the right fields, not a generic upload."
+          status="live"
+          href="/login"
+          cta="Add a document"
+        />
+        <ServiceCard
+          icon="👪"
+          title="Connected to people & assets"
+          examples="A marriage certificate links two people; a home-insurance policy links the house it covers. Relationships work both ways — from the document and from the entity."
+          status="live"
+          href="/login"
+          cta="Open the app"
+        />
+        <ServiceCard
+          icon="⏰"
+          title="Expiry & renewal reminders"
+          examples="Because documents carry real effective and expiry dates, Documentus reminds you before a passport, policy or licence lapses."
+          status="live"
+          href="/login"
+          cta="Open the app"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Document Collections -->
+  <section id="collections" class="section">
+    <div class="container split">
+      <div class="split-copy">
+        <p class="eyebrow">Document Collections</p>
+        <h2>A checklist for a real-world goal — not a folder</h2>
+        <p>
+          A Collection is a set of typed slots against something you're actually
+          doing: <strong>Buying a house</strong>, <strong>Moving country</strong>,
+          <strong>Starting a new job</strong>, <strong>A family holiday</strong>,
+          <strong>Buying a car</strong>. Each slot says “a document of this type is
+          needed here”, tracks its status — missing, collected, verified, expired —
+          and can carry a deadline.
+        </p>
+        <p>
+          Start from a template, save your own, and let each empty slot ask the
+          right person to fill it. Fill a slot and the whole checklist moves
+          forward.
+        </p>
+        <span class="pill pill-soon">Coming soon</span>
+      </div>
+      <ul class="slot-list" aria-label="Example collection: Buying a house">
+        <li class="slot-head">🏠 Buying a house</li>
+        <li class="slot done"><span>Proof of identity</span><span class="tag">Verified</span></li>
+        <li class="slot done"><span>Proof of address</span><span class="tag">Collected</span></li>
+        <li class="slot"><span>Mortgage agreement</span><span class="tag muted">Missing</span></li>
+        <li class="slot"><span>Buildings insurance</span><span class="tag muted">Missing</span></li>
+        <li class="slot"><span>Property survey</span><span class="tag muted">Missing</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Document Requests -->
+  <section id="requests" class="section soft">
+    <div class="container split reverse">
+      <div class="split-copy">
+        <p class="eyebrow">Document Requests</p>
+        <h2>Someone needs a document? Grant a view, don't hand over a copy</h2>
+        <p>
+          A Request asks someone to fill a slot — “Upload your passport”, “Provide
+          proof of address”. Reach widens by tier: your spouse in your space, a
+          club or team space asking a member, or an employer or school with no
+          account at all through a secure tokenised link.
+        </p>
+        <p>
+          Fulfilment is a <strong>consented, scoped share</strong>: the requester
+          gets a read-only, optionally-expiring, owner-revocable view of the
+          document you already hold — <strong>no copy</strong> lands in their vault.
+          Grant a view once, and every future request for that document is
+          <strong>one tap</strong>.
+        </p>
+        <span class="pill pill-soon">Coming soon</span>
+      </div>
+      <ul class="slot-list" aria-label="Example request">
+        <li class="slot-head">🤝 “Please share your passport”</li>
+        <li class="req"><span aria-hidden="true">🔒</span> Read-only view, not a copy</li>
+        <li class="req"><span aria-hidden="true">⏳</span> Expires when you choose</li>
+        <li class="req"><span aria-hidden="true">↩️</span> Revoke access anytime</li>
+        <li class="req"><span aria-hidden="true">🔁</span> Reuse for the next request in one tap</li>
+        <li class="req"><span aria-hidden="true">✉️</span> Works even for people with no account</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">Why Documentus</p>
+        <h2>Made for people, families and teams</h2>
+      </div>
+      <div class="grid grid-4 why">
+        {why.map((w) => (
+          <div class="why-tile">
+            <span aria-hidden="true">{w.icon}</span>
+            <h3>{w.title}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section cta-band">
+    <div class="container text-center">
+      <h2>Turn your documents into a graph you can trust</h2>
+      <p>
+        Capture the documents that matter, connect them to the people and things
+        they describe, and stop losing them in folders. You always own your data.
+      </p>
+      <a class="btn btn-primary" href="/login">Get started</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(
+      135deg,
+      var(--brand-hero-1) 0%,
+      var(--brand-hero-2) 100%
+    );
+    padding-block: var(--space-5);
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+  }
+  .hero .accent {
+    color: var(--color-accent);
+  }
+  .lede {
+    font-size: 1.15rem;
+    max-width: 60ch;
+    margin-inline: auto;
+    color: var(--brand-ink);
+    opacity: 0.82;
+  }
+  .cta-row {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-3);
+  }
+  .microcopy {
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .section-sub {
+    max-width: 60ch;
+    margin-inline: auto;
+    color: var(--color-text-muted);
+  }
+
+  .step {
+    text-align: center;
+    padding: var(--space-2);
+  }
+  .step-icon {
+    font-size: 2rem;
+    display: block;
+  }
+  .step h3 {
+    font-size: 1.1rem;
+    margin-top: 0.4rem;
+  }
+
+  /* Split feature rows (Collections / Requests) */
+  .split {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+  .split-copy .pill {
+    margin-top: var(--space-1);
+  }
+  .slot-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--brand-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .slot-list li {
+    padding: 0.9rem var(--space-3);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-weight: 500;
+  }
+  .slot-head {
+    border-top: 0 !important;
+    font-weight: 800;
+    font-size: 1.05rem;
+    background: var(--brand-hero-1);
+  }
+  .req {
+    justify-content: flex-start !important;
+  }
+  .req span[aria-hidden] {
+    margin-right: 0.4rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brand-live-ink);
+    background: var(--brand-live-bg);
+    border-radius: var(--brand-radius-pill);
+    padding: 0.2rem 0.6rem;
+  }
+  .tag.muted {
+    color: var(--brand-soon-ink);
+    background: var(--brand-soon-bg);
+  }
+  .slot.done span:first-child::before {
+    content: "✓ ";
+    color: var(--color-accent-strong);
+    font-weight: 800;
+  }
+
+  .why-tile {
+    background: var(--brand-hero-1);
+    border-radius: var(--brand-radius);
+    padding: var(--space-3);
+    text-align: center;
+  }
+  .why-tile span {
+    font-size: 1.6rem;
+  }
+  .why-tile h3 {
+    font-size: 1rem;
+    margin: 0.4rem 0 0;
+  }
+
+  .cta-band {
+    background: var(--brand-soft);
+    text-align: center;
+  }
+  .cta-band .btn {
+    margin-top: var(--space-1);
+  }
+
+  @media (min-width: 860px) {
+    .split {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+    .split.reverse .split-copy {
+      order: 2;
+    }
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Privacy — Documentus"
+  description="How Documentus handles your information: privacy-first, you own your documents, and sharing is a consented, revocable view — never a copy handed away."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Privacy</p>
+      <h1>Your documents, handled with care</h1>
+      <p>
+        Documentus is built privacy-first. Your documents — passports, licences,
+        policies, certificates — and the people, assets and events they connect to
+        belong to you. They are never sold.
+      </p>
+
+      <h2>You own your data</h2>
+      <p>
+        Your documents live in your own Space on the Sneat platform. You can
+        review, update and remove them at any time. Documentus organises your
+        documents by their relationships and objectives — it is deliberately not a
+        cloud drive that hoards copies of your files.
+      </p>
+
+      <h2>Sharing is a consented, revocable view</h2>
+      <p>
+        When someone requests a document, fulfilment grants them a read-only,
+        optionally-expiring, owner-revocable view of the document you already hold
+        — no copy is handed over, and you can revoke access at any time.
+      </p>
+
+      <h2>Privacy-first by design</h2>
+      <p>
+        We collect what is needed to run the service, tell you why, and are
+        deliberate about what we don't do with it.
+      </p>
+
+      <h2>This is an early page</h2>
+      <p>
+        Documentus is in active development. This page will grow into a full
+        privacy policy as it launches. Questions in the meantime? Reach us via
+        the <a href="https://sneat.co" target="_blank" rel="noopener">Sneat platform</a>.
+      </p>
+
+      <p class="back"><a href="/">← Back to home</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: 720px;
+  }
+  .prose h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    margin-bottom: var(--space-3);
+  }
+  .prose h2 {
+    font-size: 1.25rem;
+    margin-top: var(--space-4);
+  }
+  .back {
+    margin-top: var(--space-4);
+    font-weight: 600;
+  }
+</style>
