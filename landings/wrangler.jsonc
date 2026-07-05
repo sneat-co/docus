@@ -22,15 +22,18 @@
   // It is attached to this worker as a Cloudflare **Custom Domain** (Cloudflare
   // manages the proxied DNS record + TLS cert).
   //
-  // We deliberately do NOT add a `www.` custom domain here. If you want `www`
-  // to work, do NOT add it as a second custom domain (that serves duplicate
-  // content) — instead add a zone **Redirect Rule** (www -> apex, 301).
+  // www -> apex: served as a 301 by this Worker (see worker.js) via the
+  // `www.*` zone route below. We do NOT add www as a 2nd custom domain (that
+  // would serve duplicate content); the Worker 301s instead. This replaces the
+  // zone-Redirect-Rule approach because creating one needs a Rulesets /
+  // Zone:DNS:Edit token the deploy OAuth token does not have.
   //
-  // NOTE: attaching/creating a custom domain requires a token with
+  // NOTE: attaching/creating the apex custom domain requires a token with
   // Zone:DNS:Edit — a plain OAuth/`workers`-only token cannot create them.
   // Do it once in the Cloudflare dashboard (or with a DNS-scoped token), then
   // CI keeps the worker in sync.
   "routes": [
-    { "pattern": "documentus.app", "custom_domain": true }
+    { "pattern": "documentus.app", "custom_domain": true },
+    { "pattern": "www.documentus.app/*", "zone_name": "documentus.app" }
   ]
 }
