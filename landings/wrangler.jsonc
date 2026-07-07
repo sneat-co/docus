@@ -4,13 +4,12 @@
   "compatibility_date": "2026-06-23",
   "workers_dev": true,
   // Edge router: reserved public paths -> landing; everything else -> the
-  // root-mounted app shell (index.app.html). run_worker_first makes the Worker
-  // authoritative for the split (see worker.js and docs/HOSTING.md).
+  // root-mounted Angular app shell (index.app.html). run_worker_first makes the
+  // Worker authoritative for the split (see worker.js).
   //
-  // NOTE: today `dist/index.app.html` is a MINIMAL static "app coming soon"
-  // shell (landings/public/index.app.html). Wiring the full docus Angular SPA
-  // + Firebase auth into this origin is a deliberate follow-up; the routing
-  // contract below is already the one the real SPA will use.
+  // `dist/index.app.html` is the docus-app SPA shell, assembled into dist/ from
+  // the Nx build at build time (landings/scripts/assemble-app.mjs). The landing
+  // owns dist/index.html (the `/` home); the two never collide.
   "main": "worker.js",
   "assets": {
     "directory": "./dist",
