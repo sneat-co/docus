@@ -7,9 +7,9 @@
 // shell is stored as index.app.html so the two never collide. See backstage
 // ADR 0001 and sneat-libs docs/extension-standards/routing-and-deployment.md.
 //
-// TODAY index.app.html is a minimal static "app coming soon" shell. When the
-// real docus Angular SPA is wired into this origin it replaces that file at the
-// same path — this router does not change.
+// index.app.html is the docus Angular SPA shell (docus-app), assembled into
+// dist/ at build time (landings/scripts/assemble-app.mjs) — this router serves
+// it for every application deep link.
 //
 // Canonical reserved-path contract: @sneat/core reserved-public-path.ts. Inlined
 // here to keep this Worker dependency-free — KEEP IN SYNC with that source.
