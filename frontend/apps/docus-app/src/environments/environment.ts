@@ -13,6 +13,10 @@ export const docusAppEnvironmentConfig: IEnvironmentConfig =
   appEnvironmentConfig({
     production: true,
     agents: {},
+    // GA4 property for documentus.app (the app's own per-domain stream). The
+    // gtag backend activates when this measurementId is set; in-app hits carry
+    // surface:'app' to separate them from marketing-landing traffic.
+    googleAnalytics: { measurementId: 'G-D6T636KS8D' },
     firebaseConfig: {
       projectId: 'sneat-eur3-1',
       appId: '1:588648831063:web:303af7e0c5f8a7b10d6b12',
