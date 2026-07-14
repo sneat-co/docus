@@ -9,7 +9,7 @@
   "// targets": "to see all targets run: nx show project docus-app-e2e --web",
   "targets": {},
   "tags": [
-    "type:e2e",
-    "scope:docus"
+    "layer:e2e",
+    "domain:docus"
   ]
 }

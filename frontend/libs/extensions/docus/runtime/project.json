@@ -1,21 +1,12 @@
 {
-  "name": "ext-docus-contract",
+  "name": "ext-docus-runtime",
   "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/extensions/docus/contract/src",
+  "sourceRoot": "libs/extensions/docus/runtime/src",
   "prefix": "lib",
   "projectType": "library",
-  "release": {
-    "version": {
-      "manifestRootsToUpdate": [
-        "dist/{projectRoot}"
-      ],
-      "currentVersionResolver": "git-tag",
-      "fallbackCurrentVersionResolver": "disk"
-    }
-  },
   "tags": [
-    "type:contract",
-    "scope:docus"
+    "layer:runtime",
+    "domain:docus"
   ],
   "targets": {
     "build": {
@@ -24,12 +15,12 @@
         "{workspaceRoot}/dist/{projectRoot}"
       ],
       "options": {
-        "project": "libs/extensions/docus/contract/ng-package.json",
-        "tsConfig": "libs/extensions/docus/contract/tsconfig.lib.json"
+        "project": "libs/extensions/docus/runtime/ng-package.json",
+        "tsConfig": "libs/extensions/docus/runtime/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
-          "tsConfig": "libs/extensions/docus/contract/tsconfig.lib.prod.json"
+          "tsConfig": "libs/extensions/docus/runtime/tsconfig.lib.prod.json"
         },
         "development": {}
       },
@@ -44,7 +35,7 @@
       "executor": "@nx/angular:unit-test",
       "options": {
         "watch": false,
-        "runnerConfig": "libs/extensions/docus/contract/vitest.config.ts"
+        "runnerConfig": "libs/extensions/docus/runtime/vitest.config.ts"
       }
     },
     "lint": {

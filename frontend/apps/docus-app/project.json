@@ -5,8 +5,8 @@
   "prefix": "docus",
   "sourceRoot": "apps/docus-app/src",
   "tags": [
-    "type:app",
-    "scope:docus"
+    "layer:app",
+    "domain:docus"
   ],
   "targets": {
     "build": {

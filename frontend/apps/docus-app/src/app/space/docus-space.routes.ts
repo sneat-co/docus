@@ -1,5 +1,5 @@
 import { Route } from '@angular/router';
-import { docusRoutes as docusExtensionRoutes } from '@sneat/extension-docus-shared';
+import { docusRoutes as docusExtensionRoutes } from '@sneat/extension-docus';
 import { SpaceComponentBaseParams } from '@sneat/space-components';
 
 // Thin, docus-only space shell. It provides SpaceComponentBaseParams (which

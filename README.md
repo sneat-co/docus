@@ -1,4 +1,20 @@
-# docus
+# Docus
+
+Private implementation repository for the Sneat Docus extension. It owns the
+Angular host app and `@sneat/extension-docus` runtime library. Its public data
+and integration contract is published separately from
+[`ext-docus`](../ext-docus) as `@sneat/extension-docus-contract`.
+
+## Frontend
+
+```sh
+cd frontend
+pnpm install
+pnpm exec nx run-many -t lint test build
+```
+
+The host app imports the runtime; extension integrations import only the public
+contract. The runtime remains private and is not released from this repository.
 
 ## Standards
 

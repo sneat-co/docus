@@ -1,7 +1,9 @@
 # docus frontend
 
-Nx workspace for the docus frontend: the standalone `docus-app` and the
-publishable `@sneat/extension-docus-{contract,shared}` libraries
+Nx workspace for the private Docus implementation: the standalone `docus-app`
+and `@sneat/extension-docus` runtime library. The public
+`@sneat/extension-docus-contract` package is owned and released by
+[`ext-docus`](../../ext-docus/frontend).
 (extension library-architecture convention — see the
 [root README](../README.md#library-structure-extension-library-architecture-convention)).
 
@@ -17,7 +19,7 @@ pnpm install
 
 ```bash
 pnpm exec nx serve docus-app          # run the app locally
-pnpm exec nx build ext-docus-shared   # build a publishable tier library
+pnpm exec nx build ext-docus-runtime  # build the private runtime library
 pnpm exec nx run-many -t lint test build
 pnpm exec nx e2e docus-app-e2e        # end-to-end tests
 ```
@@ -30,8 +32,7 @@ frontend/
 │   └── docus-app/                  # standalone docus.app (Ionic shell)
 └── libs/
     └── extensions/docus/
-        ├── contract/                # @sneat/extension-docus-contract
-        └── shared/                  # @sneat/extension-docus-shared
+        └── runtime/                 # @sneat/extension-docus (private)
 ```
 
 > Projects are generated incrementally during the extraction; see the repo

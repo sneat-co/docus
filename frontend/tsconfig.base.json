@@ -15,11 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@sneat/extension-docus-contract": [
-        "./libs/extensions/docus/contract/src/index.ts"
-      ],
-      "@sneat/extension-docus-shared": [
-        "./libs/extensions/docus/shared/src/index.ts"
+      "@sneat/extension-docus": [
+        "./libs/extensions/docus/runtime/src/index.ts"
       ]
     }
   },
