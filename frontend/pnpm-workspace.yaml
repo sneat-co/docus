@@ -27,11 +27,11 @@ onlyBuiltDependencies:
 
 overrides:
   '@sneat/extension-assetus-contract': 0.0.5
-  '@sneat/extension-assetus-internal': 0.0.5
-  '@sneat/extension-assetus-shared': 0.0.6
-  '@sneat/extension-contactus-contract': 0.12.1
+  '@sneat/extension-assetus-internal': 0.0.6
+  '@sneat/extension-assetus-shared': 0.0.9
+  '@sneat/extension-contactus-contract': 0.12.2
   '@sneat/extension-contactus-internal': 0.12.3
-  '@sneat/extension-contactus-shared': 0.12.2
+  '@sneat/extension-contactus-shared': 0.12.3
   '@sneat/api': 0.22.0
   '@sneat/auth-core': 0.22.0
   '@sneat/auth-models': 0.22.0
