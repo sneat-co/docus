@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import {
@@ -46,6 +46,7 @@ import { filter, map } from 'rxjs';
       </ion-split-pane>
     </ion-app>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     IonApp,
     IonSplitPane,

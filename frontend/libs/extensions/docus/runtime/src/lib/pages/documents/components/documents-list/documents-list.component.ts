@@ -5,6 +5,7 @@ import {
   OnChanges,
   Output,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -25,6 +26,7 @@ import { DocumentsBaseComponent } from '../documents-base.component';
   selector: 'docus-documents-list',
   templateUrl: './documents-list.component.html',
   ...DocumentsBaseComponent.metadata,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     IonItemSliding,
     IonItem,

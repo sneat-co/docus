@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   IonButtons,
   IonContent,
@@ -29,6 +29,7 @@ import { SpaceService } from '@sneat/space-services';
   // providedIn:'root' before @sneat 0.9.1). The embedded SpacesCard -> SpacesList
   // chain needs both, so this root-level landing page provides them.
   providers: [SpaceService, UserRequiredFieldsService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ion-header>
       <ion-toolbar>

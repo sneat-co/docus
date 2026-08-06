@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   IonBackButton,
   IonButton,
@@ -64,6 +64,7 @@ import { distinctUntilChanged, map, takeUntil } from 'rxjs';
     IonLabel,
     IonButton,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     SpaceComponentBaseParams,
     { provide: ClassName, useValue: 'DocumentDetailsPageComponent' },

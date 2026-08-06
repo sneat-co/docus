@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   IonBackButton,
   IonButtons,
@@ -25,6 +25,7 @@ import { UserCountryComponent } from '@sneat/components';
     UserAuthAccountsComponent,
     UserCountryComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ion-header>
       <ion-toolbar color="light">
