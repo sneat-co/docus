@@ -22,6 +22,7 @@ import {
   OnChanges,
   Output,
   SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 
 interface IDocumentType {
@@ -50,6 +51,7 @@ interface IDocumentType {
   templateUrl: './documents-by-type.component.html',
   styleUrls: ['./documents-by-type.component.scss'],
   animations: [listItemAnimations],
+  changeDetection: ChangeDetectionStrategy.Eager,
   ...DocumentsBaseComponent.metadata,
 })
 export class DocumentsByTypeComponent

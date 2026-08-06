@@ -6,6 +6,7 @@ import {
   signal,
   SimpleChanges,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -117,6 +118,7 @@ import {
     { provide: ClassName, useValue: 'NewDocumentPageComponent' },
   ],
   selector: 'docus-new-document',
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './new-document-page.component.html',
 })
 export class NewDocumentPageComponent

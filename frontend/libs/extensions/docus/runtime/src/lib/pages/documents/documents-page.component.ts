@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonBackButton,
@@ -60,6 +60,7 @@ import { DocumentsListComponent } from './components/documents-list/documents-li
     IonCard,
     IonFooter,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     { provide: ClassName, useValue: 'DocumentsPageComponent' },
     SpaceComponentBaseParams,

@@ -189,7 +189,7 @@
           <sneat-contacts-selector-input
             [$space]="$space()"
             [$contacts]="$contacts()"
-            [$max]="docFields.members?.max"
+            [$max]="$safeNavigationMigration(docFields.members?.max)"
             [$selectedContacts]="$selectedContacts()"
             (selectedContactsChange)="$selectedContacts.set($event)"
           />
