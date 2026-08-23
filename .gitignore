@@ -18,3 +18,4 @@ dist/
 
 # Firebase Hosting deploy cache
 .firebase/
+.angular/
