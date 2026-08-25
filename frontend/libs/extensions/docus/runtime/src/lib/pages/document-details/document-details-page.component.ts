@@ -17,7 +17,7 @@ import {
   IonTitle,
   IonToolbar,
   ToastController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { IAssetDocumentContext } from '@sneat/extension-assetus-contract';
 import { docTypeListItems } from '@sneat/extension-docus-contract';
 import {
@@ -27,7 +27,7 @@ import {
 import {
   ContactService,
   ContactusServicesModule,
-} from '@sneat/extension-contactus-internal';
+} from '@sneat/extension-contactus';
 import {
   SpaceComponentBaseParams,
   SpaceItemsBaseComponent,
@@ -64,7 +64,7 @@ import { distinctUntilChanged, map, takeUntil } from 'rxjs';
     IonLabel,
     IonButton,
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     SpaceComponentBaseParams,
     { provide: ClassName, useValue: 'DocumentDetailsPageComponent' },

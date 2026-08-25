@@ -14,10 +14,10 @@ import {
   IonSegment,
   IonSegmentButton,
   IonToolbar,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { FilterItemComponent } from '@sneat/components';
 import { IMemberContext } from '@sneat/extension-contactus-contract';
-import { ContactusServicesModule } from '@sneat/extension-contactus-internal';
+import { ContactusServicesModule } from '@sneat/extension-contactus';
 import {
   AssetService,
   AssetusCoreServicesModule,
@@ -60,7 +60,7 @@ import { DocumentsListComponent } from './components/documents-list/documents-li
     IonCard,
     IonFooter,
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     { provide: ClassName, useValue: 'DocumentsPageComponent' },
     SpaceComponentBaseParams,

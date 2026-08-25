@@ -10,7 +10,7 @@ import {
   IonSplitPane,
   IonTitle,
   IonToolbar,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { BaseAppComponent } from '@sneat/app';
 import { AuthMenuItemComponent } from '@sneat/auth-ui';
 import { filter, map } from 'rxjs';
@@ -46,7 +46,7 @@ import { filter, map } from 'rxjs';
       </ion-split-pane>
     </ion-app>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     IonApp,
     IonSplitPane,

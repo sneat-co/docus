@@ -38,9 +38,9 @@
            assetus's assets-page / contactus's members-list): never a bare
            blank list, always offers the next action. -->
       <ion-item lines="none">
-        @if (filter) {
+        @if (filter()) {
           <ion-label class="ion-text-center ion-text-wrap" color="medium">
-            No documents match "{{ filter }}".
+            No documents match "{{ filter() }}".
           </ion-label>
         } @else {
           <ion-label class="ion-text-center ion-text-wrap" color="medium">

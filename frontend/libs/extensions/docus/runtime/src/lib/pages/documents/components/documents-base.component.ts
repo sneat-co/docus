@@ -1,5 +1,5 @@
-import { Directive, inject, Input } from '@angular/core';
-import { IonItemSliding, ToastController } from '@ionic/angular/standalone';
+import { Directive, inject, input, model } from '@angular/core';
+import { IonItemSliding, ToastController } from '@ionic/angular';
 import { eq } from '@sneat/core';
 import { AssetService } from '@sneat/extension-assetus-internal';
 import { IAssetDocumentContext } from '@sneat/extension-assetus-contract';
@@ -9,8 +9,8 @@ import { ignoreElements } from 'rxjs/operators';
 
 @Directive()
 export abstract class DocumentsBaseComponent extends SneatBaseComponent {
-  @Input() space?: ISpaceContext;
-  @Input() allDocuments?: IAssetDocumentContext[];
+  readonly space = input<ISpaceContext>();
+  readonly allDocuments = model<IAssetDocumentContext[]>();
 
   public static readonly metadata = {
     inputs: ['space', 'allDocuments'],
@@ -28,7 +28,7 @@ export abstract class DocumentsBaseComponent extends SneatBaseComponent {
     slidingItem: IonItemSliding,
   ): void {
     this.asset
-      .removeAsset({ spaceID: this.space?.id || '', assetID: asset.id })
+      .removeAsset({ spaceID: this.space()?.id || '', assetID: asset.id })
       .pipe(ignoreElements(), this.takeUntilDestroyed())
       .subscribe({
         complete: async () => {
@@ -37,8 +37,8 @@ export abstract class DocumentsBaseComponent extends SneatBaseComponent {
           });
           await toast.present();
           await slidingItem.close();
-          this.allDocuments = this.allDocuments?.filter(
-            (d) => !eq(d.id, asset.id),
+          this.allDocuments.update((documents) =>
+            documents?.filter((d) => !eq(d.id, asset.id)),
           );
           this.onDocsChanged();
         },

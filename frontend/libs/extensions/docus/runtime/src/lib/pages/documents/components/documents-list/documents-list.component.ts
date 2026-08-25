@@ -1,11 +1,11 @@
 import {
   Component,
   EventEmitter,
-  Input,
   OnChanges,
   Output,
   SimpleChanges,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  input
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -18,7 +18,7 @@ import {
   IonItemSliding,
   IonLabel,
   IonList,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { IAssetDocumentContext } from '@sneat/extension-assetus-contract';
 import { DocumentsBaseComponent } from '../documents-base.component';
 
@@ -26,7 +26,7 @@ import { DocumentsBaseComponent } from '../documents-base.component';
   selector: 'docus-documents-list',
   templateUrl: './documents-list.component.html',
   ...DocumentsBaseComponent.metadata,
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     IonItemSliding,
     IonItem,
@@ -44,7 +44,10 @@ export class DocumentsListComponent
   extends DocumentsBaseComponent
   implements OnChanges
 {
-  @Input() public filter = '';
+  // TODO: Skipped for migration because:
+  //  This input is used in a control flow expression (e.g. `@if` or `*ngIf`)
+  //  and migrating would break narrowing currently.
+  public readonly filter = input('');
   @Output() public readonly goDoc = new EventEmitter<IAssetDocumentContext>();
 
   protected filteredDocs?: IAssetDocumentContext[];
@@ -64,14 +67,15 @@ export class DocumentsListComponent
   }
 
   protected onDocsChanged(): void {
-    const text: string = this.filter;
+    const text: string = this.filter();
     // Preserve the undefined/loading vs. empty-array/loaded distinction so
     // the template can tell "still loading" apart from "loaded, zero
     // documents" (the latter renders the mandatory empty state).
+    const allDocuments = this.allDocuments();
     this.filteredDocs =
-      this.allDocuments === undefined
+      allDocuments === undefined
         ? undefined
-        : this.allDocuments.filter(
+        : allDocuments.filter(
             (d) =>
               !text ||
               (d.dbo?.name && d.dbo.name.toLowerCase().includes(text)) ||

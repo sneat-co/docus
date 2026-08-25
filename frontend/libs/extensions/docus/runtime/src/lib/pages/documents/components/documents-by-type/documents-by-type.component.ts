@@ -10,7 +10,7 @@ import {
   IonItemSliding,
   IonLabel,
   IonList,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { listItemAnimations } from '@sneat/core';
 import { eq } from '@sneat/core';
 import { IAssetDocumentContext } from '@sneat/extension-assetus-contract';
@@ -51,7 +51,7 @@ interface IDocumentType {
   templateUrl: './documents-by-type.component.html',
   styleUrls: ['./documents-by-type.component.scss'],
   animations: [listItemAnimations],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   ...DocumentsBaseComponent.metadata,
 })
 export class DocumentsByTypeComponent
@@ -83,12 +83,13 @@ export class DocumentsByTypeComponent
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+    const allDocuments = this.allDocuments();
     console.log(
       'DocumentsListComponent.ngOnChanges',
       changes,
-      this.allDocuments && [...this.allDocuments],
+      allDocuments && [...allDocuments],
     );
-    if (changes['allDocuments'] && this.allDocuments) {
+    if (changes['allDocuments'] && allDocuments) {
       this.onDocsChanged();
     }
   }
@@ -100,7 +101,7 @@ export class DocumentsByTypeComponent
     const other =
       this.docTypes.find((dt) => eq(dt.id, 'other')) ??
       this.docTypes[this.docTypes.length - 1];
-    this.allDocuments?.forEach((d) => {
+    this.allDocuments()?.forEach((d) => {
       const docType = this.docTypes.find((dt) => eq(dt.id, d.dbo?.type));
       if (docType) {
         if (!docType.documents) {
