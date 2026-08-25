@@ -1,0 +1,37 @@
+name: Publish packages
+
+# Publishes @sneat/extension-docus to npm via the shared reusable workflow
+# (sneat-co/cicd). Direct `npm publish dist/...` (not `nx release publish`)
+# to sidestep the Nx 23 releaseTagPattern trap.
+#
+# CRITICAL: this workflow needs its own top-level `contents: write`
+# permission. The reusable workflow declares `contents: write` too, but a
+# caller stuck on the default `contents: read` still gets a startup_failure
+# when the reusable job requests write — the caller's grant is what actually
+# reaches the token.
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (build + npm publish --dry-run, no actual publish)'
+        type: boolean
+        default: true
+
+jobs:
+  publish:
+    uses: sneat-co/cicd/.github/workflows/npm-publish.yml@main
+    with:
+      working-directory: frontend
+      build-command: pnpm exec nx run-many -t build --projects=ext-docus-runtime
+      publish-command: |-
+        pkgs="extensions/docus/runtime"
+        if [ "${{ inputs.dry_run }}" = "true" ]; then
+          echo "DRY RUN - no packages will be published"
+          for p in $pkgs; do npm publish "dist/libs/$p" --access public --dry-run; done
+        else
+          for p in $pkgs; do npm publish "dist/libs/$p" --access public; done
+        fi
+    secrets: inherit
