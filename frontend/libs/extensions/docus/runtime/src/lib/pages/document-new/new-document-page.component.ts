@@ -1,12 +1,12 @@
 import {
   Component,
   computed,
-  Input,
   OnChanges,
   signal,
   SimpleChanges,
   inject,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  input
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -32,11 +32,11 @@ import {
   IonTitle,
   IonToolbar,
   ToastController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import {
   ContactsSelectorInputComponent,
   ContactsSelectorService,
-} from '@sneat/extension-contactus-shared';
+} from '@sneat/extension-contactus-ui';
 import { ClassName, ISelectItem } from '@sneat/ui';
 import { CountrySelectorComponent } from '@sneat/components';
 import {
@@ -46,8 +46,10 @@ import {
   IContactWithBrief,
   IContactWithBriefAndSpace,
 } from '@sneat/extension-contactus-contract';
-import { AddAssetBaseComponent } from '@sneat/extension-assetus-shared';
-import { AssetusCoreServicesModule } from '@sneat/extension-assetus-internal';
+import {
+  AssetService,
+  AssetusCoreServicesModule,
+} from '@sneat/extension-assetus-internal';
 import {
   IDocTypeStandardFields,
   AssetDocumentType,
@@ -66,12 +68,15 @@ import {
   validateDocContactRoles,
   validateDocFields,
 } from '@sneat/extension-docus-contract';
-import { SpaceComponentBaseParams } from '@sneat/space-components';
+import {
+  SpaceBaseComponent,
+  SpaceComponentBaseParams,
+} from '@sneat/space-components';
 import {
   ContactService,
   ContactusServicesModule,
   ContactusSpaceService,
-} from '@sneat/extension-contactus-internal';
+} from '@sneat/extension-contactus';
 import { zipMapBriefsWithIDs } from '@sneat/space-models';
 import { SpaceNavService, SpaceServiceModule } from '@sneat/space-services';
 import {
@@ -118,11 +123,11 @@ import {
     { provide: ClassName, useValue: 'NewDocumentPageComponent' },
   ],
   selector: 'docus-new-document',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './new-document-page.component.html',
 })
 export class NewDocumentPageComponent
-  extends AddAssetBaseComponent
+  extends SpaceBaseComponent
   implements OnChanges
 {
   private readonly contactService = inject(ContactService);
@@ -131,11 +136,22 @@ export class NewDocumentPageComponent
   private readonly spaceNavService = inject(SpaceNavService);
   private readonly toastCtrl = inject(ToastController);
 
+  // The only published @sneat/extension-assetus-shared (0.0.9) is still
+  // pinned to Ionic 8 (its bundle imports the removed `@ionic/angular/
+  // standalone` subpath), so extending its AddAssetBaseComponent would break
+  // the Ionic 9 build. AddAssetBaseComponent itself just added `isSubmitting`
+  // and an injected `assetService` on top of SpaceBaseComponent (its
+  // `titleForm` and `createAssetAndGoToAssetPage()` helper were unused here),
+  // so this extends SpaceBaseComponent directly and owns those two locally
+  // until the assetus module republishes for Ionic 9.
+  protected isSubmitting = false;
+  protected readonly assetService = inject(AssetService);
+
   // @Input() public override space?: ISpaceContext;
   // contactusSpace and country were inherited from the legacy AddAssetBaseComponent;
   // the new @sneat/extension-assetus base no longer declares them, so they are
   // now owned locally (same fields, same behaviour).
-  @Input() public contactusSpace?: IContactusSpaceDboAndID;
+  public readonly contactusSpace = input<IContactusSpaceDboAndID>();
   protected country?: string;
 
   protected contact?: IContactContext;
@@ -377,7 +393,7 @@ export class NewDocumentPageComponent
     if (changes['contactusSpace']) {
       const space = this.space;
       if (space) {
-        const contactusTeam = this.contactusSpace;
+        const contactusTeam = this.contactusSpace();
         this.$contacts.set(
           zipMapBriefsWithIDs(contactusTeam?.dbo?.contacts).map(
             addSpace(space),
