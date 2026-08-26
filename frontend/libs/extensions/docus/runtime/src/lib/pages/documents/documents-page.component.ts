@@ -21,7 +21,7 @@ import { ContactusServicesModule } from '@sneat/extension-contactus';
 import {
   AssetService,
   AssetusCoreServicesModule,
-} from '@sneat/extension-assetus-internal';
+} from '@sneat/extension-assetus';
 import { IAssetDocumentContext } from '@sneat/extension-assetus-contract';
 import {
   SpaceComponentBaseParams,

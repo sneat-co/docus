@@ -23,7 +23,7 @@ import { docTypeListItems } from '@sneat/extension-docus-contract';
 import {
   AssetService,
   AssetusCoreServicesModule,
-} from '@sneat/extension-assetus-internal';
+} from '@sneat/extension-assetus';
 import {
   ContactService,
   ContactusServicesModule,

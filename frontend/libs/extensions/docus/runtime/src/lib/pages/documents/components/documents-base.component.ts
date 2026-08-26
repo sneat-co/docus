@@ -1,7 +1,7 @@
 import { Directive, inject, input, model } from '@angular/core';
 import { IonItemSliding, ToastController } from '@ionic/angular';
 import { eq } from '@sneat/core';
-import { AssetService } from '@sneat/extension-assetus-internal';
+import { AssetService } from '@sneat/extension-assetus';
 import { IAssetDocumentContext } from '@sneat/extension-assetus-contract';
 import { ISpaceContext } from '@sneat/space-models';
 import { SneatBaseComponent } from '@sneat/ui';
