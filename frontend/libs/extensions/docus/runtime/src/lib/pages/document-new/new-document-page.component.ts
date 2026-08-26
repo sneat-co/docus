@@ -49,7 +49,7 @@ import {
 import {
   AssetService,
   AssetusCoreServicesModule,
-} from '@sneat/extension-assetus-internal';
+} from '@sneat/extension-assetus';
 import {
   IDocTypeStandardFields,
   AssetDocumentType,
@@ -136,21 +136,20 @@ export class NewDocumentPageComponent
   private readonly spaceNavService = inject(SpaceNavService);
   private readonly toastCtrl = inject(ToastController);
 
-  // The only published @sneat/extension-assetus-shared (0.0.9) is still
-  // pinned to Ionic 8 (its bundle imports the removed `@ionic/angular/
-  // standalone` subpath), so extending its AddAssetBaseComponent would break
-  // the Ionic 9 build. AddAssetBaseComponent itself just added `isSubmitting`
-  // and an injected `assetService` on top of SpaceBaseComponent (its
-  // `titleForm` and `createAssetAndGoToAssetPage()` helper were unused here),
-  // so this extends SpaceBaseComponent directly and owns those two locally
-  // until the assetus module republishes for Ionic 9.
+  // The consolidated @sneat/extension-assetus (0.2.0, Ionic 9-ready) only
+  // exports AssetService and AssetusCoreServicesModule — it does not export
+  // an AddAssetBaseComponent (the legacy assetus-internal/-shared base that
+  // added `isSubmitting` and an injected `assetService` on top of
+  // SpaceBaseComponent; its `titleForm` and `createAssetAndGoToAssetPage()`
+  // helper were unused here anyway). So this extends SpaceBaseComponent
+  // directly and owns those two locally.
   protected isSubmitting = false;
   protected readonly assetService = inject(AssetService);
 
   // @Input() public override space?: ISpaceContext;
   // contactusSpace and country were inherited from the legacy AddAssetBaseComponent;
-  // the new @sneat/extension-assetus base no longer declares them, so they are
-  // now owned locally (same fields, same behaviour).
+  // the consolidated @sneat/extension-assetus does not declare them, so they
+  // are now owned locally (same fields, same behaviour).
   public readonly contactusSpace = input<IContactusSpaceDboAndID>();
   protected country?: string;
 

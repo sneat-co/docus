@@ -1,6 +1,6 @@
 {
   "name": "@sneat/extension-docus",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "publishConfig": {
     "access": "public"
   },
@@ -11,19 +11,19 @@
     "@angular/forms": ">=22.0.0 <23.0.0",
     "@ionic/angular": ">=9.0.0 <10.0.0",
     "rxjs": "^7.0.0",
-    "@sneat/components": "^0.26.4",
-    "@sneat/core": "^0.26.4",
-    "@sneat/space-components": "^0.26.4",
-    "@sneat/space-models": "^0.26.4",
-    "@sneat/space-services": "^0.26.4",
-    "@sneat/ui": "^0.26.4",
+    "@sneat/components": "^0.27.0",
+    "@sneat/core": "^0.27.0",
+    "@sneat/space-components": "^0.27.0",
+    "@sneat/space-models": "^0.27.0",
+    "@sneat/space-services": "^0.27.0",
+    "@sneat/ui": "^0.27.0",
+    "@sneat/extension-assetus": "^0.2.0",
     "@sneat/extension-assetus-contract": "0.2.0",
-    "@sneat/extension-assetus-internal": "0.0.6",
     "@sneat/extension-contactus-contract": "0.12.2",
-    "@sneat/extension-docus-contract": "^0.0.3",
+    "@sneat/extension-docus-contract": "0.0.3",
     "vitest": "^4.0.9",
-    "@sneat/extension-contactus": "0.13.9",
-    "@sneat/extension-contactus-ui": "0.13.9"
+    "@sneat/extension-contactus": "0.14.0",
+    "@sneat/extension-contactus-ui": "0.14.0"
   },
   "sideEffects": false
 }
