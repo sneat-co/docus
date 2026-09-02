@@ -18,12 +18,12 @@
     "@sneat/space-services": "^0.27.0",
     "@sneat/ui": "^0.27.0",
     "@sneat/extension-assetus": "^0.2.0",
-    "@sneat/extension-assetus-contract": "0.2.0",
-    "@sneat/extension-contactus-contract": "0.12.2",
+    "@sneat/extension-assetus-contract": "^0.2.0",
+    "@sneat/extension-contactus-contract": "^0.12.2",
     "@sneat/extension-docus-contract": "0.0.3",
     "vitest": "^4.0.9",
-    "@sneat/extension-contactus": "0.14.0",
-    "@sneat/extension-contactus-ui": "0.14.0"
+    "@sneat/extension-contactus": "^0.14.0",
+    "@sneat/extension-contactus-ui": "^0.14.0"
   },
   "sideEffects": false
 }
