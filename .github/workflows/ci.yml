@@ -24,7 +24,7 @@ jobs:
   peer-range-guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - run: node frontend/tools/peer-range-guard/check.mjs
 
   # docus is a frontend-only extension (no Go backend).
