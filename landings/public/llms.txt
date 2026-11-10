@@ -1,0 +1,7 @@
+# Documentus
+
+Documentus connects documents with the people, assets and events they describe.
+
+- [Home](https://documentus.app/)
+- [Tech stack](https://documentus.app/about/tech-stack/): how this website and product are built
+- [Privacy](https://documentus.app/en/privacy/)

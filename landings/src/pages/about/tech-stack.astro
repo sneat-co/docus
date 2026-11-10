@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const url = 'https://documentus.app/about/tech-stack/';
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'How Documentus is built', url, description: 'The website and tools behind Documentus.' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://documentus.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Tech stack', item: url },
+  ] },
+];
+---
+
+<BaseLayout title="How Documentus is built — tech stack" description="Astro, Angular, Ionic and Sneat tools behind Documentus, the relationship-first document graph.">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <section class="section"><div class="container prose">
+    <p class="eyebrow"><a href="/">Home</a> / Tech stack</p>
+    <h1>How Documentus is built</h1>
+    <p>A tech stack is the set of tools used to build and serve a product. Documentus connects documents to the people, assets and events they describe, so the record stays useful beyond a folder of files.</p>
+
+    <h2>This website</h2>
+    <p>Astro turns these public pages into HTML. The site is assembled with the Angular app and served as static assets on Cloudflare Workers. The same address can explain Documentus and open a document workspace.</p>
+
+    <h2>The product</h2>
+    <p>Angular and Ionic provide the app interface. Firebase client libraries handle sign-in and data access, while Sneat extension contracts connect document records with the wider platform. Those connections let a document appear in the context of an asset or person.</p>
+
+    <h2>Our tools used here</h2>
+    <p>The app uses shared <a href="https://sneat.co/">Sneat</a> packages, including its Assetus and Contactius extension contracts. They let Documentus refer to an owner or an asset without creating another isolated copy of that relationship.</p>
+
+    <p><strong>Related projects:</strong> <a href="https://assetus.app/">Assetus</a> keeps the asset record; <a href="https://contactius.app/">Contactius</a> handles people and contacts.</p>
+    <p class="back"><a href="/">← Back to Documentus</a></p>
+  </div></section>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 720px; }
+  .prose h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin-bottom: var(--space-3); }
+  .prose h2 { font-size: 1.25rem; margin-top: var(--space-4); }
+  .prose p { line-height: 1.7; }
+  .back { margin-top: var(--space-4); font-weight: 600; }
+</style>
