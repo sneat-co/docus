@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && pnpm run build:app && node scripts/assemble-app.mjs",
+    "build": "astro build && cd ../frontend && npx nx build docus-app --base-href=/ && cd ../landings && node scripts/assemble-app.mjs",
     "build:landing": "astro build",
     "build:app": "cd ../frontend && npx nx build docus-app --base-href=/",
     "preview": "astro preview",
