@@ -16,7 +16,7 @@
     "@angular/router": "22.3.0",
     "@angular/ssr": "22.3.0",
     "@capacitor-firebase/authentication": "8.6.0",
-    "@capacitor/core": "8.6.3",
+    "@capacitor/core": "9.1.0",
     "@firebase/firestore": "4.20.0",
     "@ionic/angular": "9.0.14",
     "@ionic/core": "9.0.14",
