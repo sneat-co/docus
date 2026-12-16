@@ -34,6 +34,36 @@ const why = [
 ---
 
 <BaseLayout>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Documentus",
+        "url": "https://documentus.app/",
+        "publisher": {
+          "@id": "https://sneat.co/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "Sneat Co.",
+        "url": "https://sneat.co",
+        "@id": "https://sneat.co/#organization"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Documentus",
+        "url": "https://documentus.app/",
+        "publisher": {
+          "@id": "https://sneat.co/#organization"
+        },
+        "description": "Documentus keeps every important document — passports, licences, deeds, policies, warranties, certificates — as a trusted record wired to the people, assets and events it describes.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web"
+      }
+    ]
+  })} />
   <!-- Hero -->
   <section class="hero">
     <div class="container">
